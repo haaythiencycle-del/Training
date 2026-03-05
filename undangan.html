@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Haaythein & Niar - Undangan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html,body{
+width:100%;
+height:100%;
+overflow-x:hidden;
+scroll-behavior:smooth;
+font-family:'Poppins',sans-serif;
+color:white;
+}
+
+/* SCROLL LOCK */
+
+body.lock-scroll{
+overflow:hidden;
+height:100vh;
+}
+
+section{
+position:relative;
+width:100%;
+height:100vh;
+overflow:hidden;
+}
+
+video.bg{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:-1;
+}
+
+/* MAP BUTTON */
+
+.map-btn{
+position:absolute;
+bottom:140px;
+left:50%;
+transform:translateX(-50%);
+font-size:26px;
+color:#ffffff;
+background:rgba(0,0,0,0.3);
+border:1.5px solid rgba(255,255,255,0.8);
+border-radius:30px;
+padding:8px 22px;
+text-decoration:none;
+transition:0.3s;
+backdrop-filter:blur(4px);
+}
+
+.map-btn:hover{
+background:rgba(255,255,255,0.7);
+color:#111;
+}
+
+/* GIFT */
+
+.gift-container{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+text-align:center;
+width:90%;
+max-width:400px;
+}
+
+.title{
+font-size:28px;
+margin-bottom:5px;
+font-family:'Playfair Display',serif;
+}
+
+.desc{
+font-size:13px;
+opacity:0.6;
+margin-bottom:30px;
+}
+
+.card{
+margin-bottom:30px;
+}
+
+.bank{
+font-size:20px;
+font-weight:600;
+}
+
+.owner{
+font-size:12px;
+opacity:0.6;
+margin-bottom:10px;
+}
+
+.number{
+font-size:20px;
+font-weight:600;
+}
+
+button{
+margin:20px auto 0 auto;
+display:block;
+padding:8px 18px;
+border-radius:20px;
+border:1px solid rgba(255,255,255,0.5);
+background:rgba(255,255,255,0.2);
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:rgba(255,255,255,0.5);
+color:black;
+}
+
+.copied{
+display:none;
+margin-top:6px;
+color:#90EE90;
+font-size:12px;
+}
+
+/* RSVP */
+
+.rsvp-container{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+text-align:center;
+background:rgba(255,255,255,0.08);
+padding:20px;
+border-radius:15px;
+width:90%;
+max-width:380px;
+backdrop-filter:blur(8px);
+border:1px solid rgba(255,255,255,0.25);
+}
+
+.rsvp-container h2{
+font-family:'Playfair Display',serif;
+margin-bottom:10px;
+}
+
+.rsvp-container label{
+display:block;
+text-align:left;
+font-size:0.85rem;
+margin-top:6px;
+}
+
+.rsvp-container input,
+.rsvp-container select,
+.rsvp-container textarea{
+width:100%;
+padding:8px;
+margin:5px 0 10px 0;
+border:none;
+border-radius:8px;
+background:rgba(255,255,255,0.2);
+color:white;
+}
+
+.rsvp-container button{
+width:100%;
+}
+
+.rsvp-comments{
+margin-top:15px;
+max-height:140px;
+overflow-y:auto;
+border-radius:10px;
+padding:10px;
+background:rgba(255,255,255,0.1);
+text-align:left;
+font-size:0.9rem;
+}
+
+.comment{
+border-bottom:1px solid rgba(255,255,255,0.2);
+padding:5px 0;
+}
+
+</style>
+</head>
+
+<body class="lock-scroll">
+
+<!-- MUSIK -->
+
+<audio id="musik" loop preload="auto">
+<source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+<!-- HALAMAN 1 -->
+
+<section>
+
+<video id="openingVideo"
+src="pengantin.mp4"
+autoplay
+muted
+playsinline
+preload="auto"
+class="bg"></video>
+
+</section>
+
+<!-- HALAMAN LOKASI -->
+
+<section>
+  <video src="lokasi.mp4" autoplay muted loop playsinline class="bg"></video>
+  <!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tombol Maps Lokasi</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background: transparent;
+      position: relative;
+    }
+
+    a {
+      position: absolute;
+      bottom: 140px; /* atur jarak dari bawah, makin besar = makin ke atas */
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: "Great Vibes", cursive;
+      font-size: 26px;
+      color: #ffffff;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+      border-radius: 30px;
+      padding: 8px 22px;
+      text-decoration: none;
+      transition: 0.3s ease;
+      backdrop-filter: blur(4px);
+    }
+
+    a:hover {
+      background: rgba(255, 255, 255, 0.7);
+      color: #111;
+    }
+  </style>
+</head>
+<body>
+  <a href="https://maps.app.goo.gl/ya31ZLyKFNwCD7BL9?g_st=aw" target="_blank">
+    Maps lokasi
+  </a>
+</body>
+</html>
+</section>
+
+
+<!-- GALLERY -->
+
+<section>
+<video src="gallery.mp4" autoplay muted loop playsinline preload="auto" class="bg"></video>
+</section>
+
+<!-- STORY -->
+
+<section>
+<video src="story.mp4" autoplay muted loop playsinline preload="auto" class="bg"></video>
+</section>
+
+<!-- GIFT -->
+
+<section>
+
+<video src="gift.mp4" autoplay muted loop playsinline preload="auto" class="bg"></video>
+
+<div class="gift-container">
+
+<h2 class="title">Wedding Gift</h2>
+
+<p class="desc">
+Merupakan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i
+berkenan memberikan tanda kasih melalui:
+</p>
+
+<div class="card">
+<div class="bank">BCA</div>
+<div class="owner">A/N Haaythein & Niar</div>
+<div class="number" id="rek1">1234567890</div>
+<button onclick="copyText('rek1')">Salin</button>
+<div class="copied" id="notif1">✔ Berhasil Disalin</div>
+</div>
+
+<div class="card">
+<div class="bank">MANDIRI</div>
+<div class="owner">A/N Haaythein & Niar</div>
+<div class="number" id="rek2">9876543210</div>
+<button onclick="copyText('rek2')">Salin</button>
+<div class="copied" id="notif2">✔ Berhasil Disalin</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- RSVP -->
+
+<section>
+
+<video src="rsvp.mp4" autoplay muted loop playsinline preload="auto" class="bg"></video>
+
+<div class="rsvp-container">
+
+<h2>RSVP & Ucapan 💌</h2>
+
+<form id="rsvpForm">
+
+<label>Nama:</label>
+<input type="text" id="nama" required>
+
+<label>Kehadiran:</label>
+
+<select id="kehadiran" required>
+<option value="">-- Pilih Kehadiran --</option>
+<option value="Hadir">Hadir</option>
+<option value="Tidak Hadir">Tidak Hadir</option>
+</select>
+
+<label>Ucapan:</label>
+
+<textarea id="pesan" rows="3" required></textarea>
+
+<button type="submit">Kirim</button>
+
+</form>
+
+<div class="rsvp-comments" id="rsvpComments">
+<p style="text-align:center;color:#ddd;">Belum ada ucapan 💌</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- PENUTUP -->
+
+<section>
+<video src="penutup.mp4" autoplay muted loop playsinline preload="auto" class="bg"></video>
+</section>
+
+<script>
+
+/* SCROLL LOCK SAMPAI VIDEO SELESAI */
+
+const video = document.getElementById("openingVideo")
+
+video.addEventListener("ended",function(){
+document.body.classList.remove("lock-scroll")
+})
+
+/* AUTOPLAY MUSIK FIX MOBILE */
+
+const video = document.getElementById("openingVideo")
+const musik = document.getElementById("musik")
+
+video.addEventListener("play",function(){
+
+musik.currentTime = 0
+musik.play().catch(()=>{})
+
+})
+
+function copyText(id){
+
+let text=document.getElementById(id).innerText
+navigator.clipboard.writeText(text)
+
+let notif=document.getElementById("notif"+id.slice(-1))
+
+notif.style.display="block"
+
+setTimeout(()=>notif.style.display="none",1500)
+
+}
+
+const form=document.getElementById("rsvpForm")
+const comments=document.getElementById("rsvpComments")
+
+form.addEventListener("submit",function(e){
+
+e.preventDefault()
+
+let nama=document.getElementById("nama").value
+let hadir=document.getElementById("kehadiran").value
+let pesan=document.getElementById("pesan").value
+
+if(comments.querySelector("p")){
+comments.innerHTML=""
+}
+
+let div=document.createElement("div")
+
+div.classList.add("comment")
+
+div.innerHTML=`
+<strong>${nama}</strong>
+<span style="color:${hadir==='Hadir'?'#a8e6a3':'#ffb3b3'}">
+(${hadir})
+</span>
+<br>
+${pesan}
+`
+
+comments.prepend(div)
+
+form.reset()
+
+})
+
+</script>
+
+</body>
+</html>
